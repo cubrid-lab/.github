@@ -83,6 +83,7 @@ Version badges show each project's latest published release (PyPI, npm or GitHub
 | Repository | Description | Status |
 |---|---|---|
 | **[cubrid-cookbook-python](https://github.com/cubrid-lab/cubrid-cookbook-python)** | Production-ready Python examples — quickstarts, migration guides, templates | ![active](https://img.shields.io/badge/-active%20development-yellow) |
+| **[cubrid-cookbook-typescript](https://github.com/cubrid-lab/cubrid-cookbook-typescript)** | TypeScript examples — first connection, transactions, and a typed order API with Drizzle | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[cubrid-benchmark](https://github.com/cubrid-lab/cubrid-benchmark)** | Scientific benchmark suite — reproducible experiments, automated comparison | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[showcase](https://github.com/cubrid-lab/showcase)** | Contest entries, presentations, demo materials and promotional content for the Python ecosystem | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[brand](https://github.com/cubrid-lab/brand)** | Brand-system source — role symbols and language color tokens. The organization emblem is approved for organization use; wordmark review and general visual-asset licensing remain pending | ![active](https://img.shields.io/badge/-active%20development-yellow) |
