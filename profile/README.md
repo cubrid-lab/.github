@@ -11,6 +11,8 @@
 [![GitHub Organization](https://img.shields.io/badge/GitHub-cubrid--lab-181717?logo=github)](https://github.com/cubrid-lab)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
+[![2026 Open Source Developer Contest - Bronze Award](https://img.shields.io/badge/2026_Open_Source_Developer_Contest-Bronze_Award-93602F?style=flat)](https://www.oss.kr/pages/10/4716)
+
 **Modern database tooling for CUBRID — Python, TypeScript, Go, Rust**
 
 *A comprehensive ecosystem of drivers, ORMs, and tools for building applications with CUBRID.*
@@ -30,6 +32,16 @@ CUBRID Lab은 CUBRID 데이터베이스를 위한 현대적이고 생산성 높�
 
 > **독립성 안내**  
 > CUBRID Lab은 CUBRID 데이터베이스를 위한 현대적인 개발자 도구를 만드는 독립적인 커뮤니티 주도 오픈소스 이니셔티브입니다. CUBRID Corporation 및 공식 CUBRID 프로젝트와 제휴, 후원 또는 보증 관계가 없으며, 공식 CUBRID 프로젝트가 아닙니다. CUBRID 명칭은 CUBRID 데이터베이스와의 호환성을 설명하기 위해 사용됩니다.
+
+---
+
+## Awards & Recognition
+
+The CUBRID Lab Python ecosystem received the Bronze Award (CUBRID CEO Award) at Korea's 2026 Open Source Developer Contest (2026 오픈소스 개발자대회). This recognizes the community's work on the Python ecosystem, including [pycubrid](https://github.com/cubrid-lab/pycubrid), [sqlalchemy-cubrid](https://github.com/cubrid-lab/sqlalchemy-cubrid), [cubrid-mcp-server](https://github.com/cubrid-lab/cubrid-mcp-server), and [cubrid-cookbook-python](https://github.com/cubrid-lab/cubrid-cookbook-python).
+
+2026 오픈소스 개발자대회에서 CUBRID Lab Python 생태계가 동상(큐브리드 대표상)을 수상했습니다. 이번 수상은 위 네 프로젝트를 포함한 Python 생태계에 대한 공동의 성과입니다.
+
+[Official award announcement / 공식 수상팀 발표](https://www.oss.kr/pages/10/4716)
 
 ---
 
@@ -71,6 +83,7 @@ Version badges show each project's latest published release (PyPI, npm or GitHub
 | Repository | Description | Status |
 |---|---|---|
 | **[cubrid-cookbook-python](https://github.com/cubrid-lab/cubrid-cookbook-python)** | Production-ready Python examples — quickstarts, migration guides, templates | ![active](https://img.shields.io/badge/-active%20development-yellow) |
+| **[cubrid-cookbook-typescript](https://github.com/cubrid-lab/cubrid-cookbook-typescript)** | TypeScript examples — first connection, transactions, and a typed order API with Drizzle | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[cubrid-benchmark](https://github.com/cubrid-lab/cubrid-benchmark)** | Scientific benchmark suite — reproducible experiments, automated comparison | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[showcase](https://github.com/cubrid-lab/showcase)** | Contest entries, presentations, demo materials and promotional content for the Python ecosystem | ![active](https://img.shields.io/badge/-active%20development-yellow) |
 | **[brand](https://github.com/cubrid-lab/brand)** | Brand-system source — role symbols and language color tokens. The organization emblem is approved for organization use; wordmark review and general visual-asset licensing remain pending | ![active](https://img.shields.io/badge/-active%20development-yellow) |
