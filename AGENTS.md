@@ -12,6 +12,10 @@ Apply the same outcome rules to human-authored and AI-assisted PRs. Review the a
 
 This section standardizes review **outcomes**, not branch protection, required reviewer counts, contributor reservations, release cadence or project-specific safety gates.
 
+## Organization PR review standard
+
+Every PR in this and the other participating CUBRID Lab repositories follows the [PR review standard](docs/PR_REVIEW_STANDARD.md): check the automated review results (CodeRabbit, Greptile and, where enabled, CodeQL) and reply to every review comment, including late ones, before merging; get an independent (agent or human) review for library code, public API, CI/publish workflows and release notes; the author does not approve their own PR. Each participating repository adopts it in its own `AGENTS.md` and `CONTRIBUTING.md`; other repository review rules apply in addition, and where one asks for less, the standard applies.
+
 ## Purpose
 This repository owns CUBRID Lab's GitHub community-health defaults, organization profile, and their local maintenance. Its `AGENTS.md` is **not inherited by other repositories**. An individual repository's own contributor, engineering, CI, release and security instructions are authoritative for that repository.
 
@@ -48,7 +52,9 @@ The local instructions are in
 3. **Code review** — Assess behavior, tests, scope, maintainability and
    security. Optional reviews from Oracle, Copilot, `agent-review` and other AI
    tools are advisory evidence, not required by implementation tool and never a
-   substitute for maintainer judgment.
+   substitute for maintainer judgment. Automated review results are still
+   checked and every review comment answered, as the
+   [PR review standard](docs/PR_REVIEW_STANDARD.md) requires.
 4. **Final verification and merge** — Recheck the final PR head and required CI;
    resolve or document actionable findings. The responsible maintainer decides
    whether to merge. An independent maintainer approval is required for
@@ -56,7 +62,10 @@ The local instructions are in
    where available; never silently weaken existing repository protections.
 
 Avoid mandatory Oracle pre/post reviews, Copilot reviews, fixed AI review-round
-budgets or separate approval routes based on the tool used. Existing branch
+budgets or separate approval routes based on the tool used. The independent
+review that the [PR review standard](docs/PR_REVIEW_STANDARD.md) requires for
+high-impact changes can come from any person or agent that did not write the
+change. Existing branch
 rulesets, security controls, release safeguards and repository-specific
 test commands remain authoritative; changes to those controls need their own
 reviewed PR.

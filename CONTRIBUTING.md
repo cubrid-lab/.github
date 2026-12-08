@@ -151,6 +151,8 @@ Use the same decision labels for every PR, whether human-authored or AI-assisted
 
 See [AGENTS.md — PR review outcomes](AGENTS.md#pr-review-outcomes-common-decision-rules). Existing repository-specific branch, release, security and required-review safeguards continue to apply.
 
+All participating CUBRID Lab repositories, including this one, follow the organization [PR review standard](docs/PR_REVIEW_STANDARD.md): check automated review results and reply to every review comment before merging, get an independent review for library code, public API, CI/publish workflows and release notes, and never approve your own PR.
+
 ## Pull Request Process
 
 The process below applies to contributions **to this repository**, regardless of implementation tool (human-authored or AI-assisted). Other repositories have their own PR processes.
@@ -169,7 +171,9 @@ No contributor is required to install or obtain a review from a particular AI to
 3. **Review the changes.** Reviewers assess correctness, tests, risk, security,
    maintainability and scope. AI-assisted code review (Oracle, Copilot,
    `agent-review`, etc.) is optional and advisory only. Bot summaries or green
-   CI never imply a maintainer approval.
+   CI never imply a maintainer approval. Automated review results that do run
+   are still read and every review comment gets a reply, as described in the
+   [PR review standard](docs/PR_REVIEW_STANDARD.md).
 4. **Address findings.** Correct verified defects, record accepted exceptions or
    follow-ups, and rerun required checks after updates. Do not merge with
    unresolved critical/security defects or failing required checks.
@@ -182,7 +186,8 @@ No contributor is required to install or obtain a review from a particular AI to
 
 For CI changes in this repository, verify its own required status checks and safe behavior. CI changes in another repository must be assessed against that repository's actual workflows, supported tests and permissions.
 
-Each repository defines its own review criteria and test commands. Do not
+Each repository defines its own review criteria and test commands, in addition
+to the organization [PR review standard](docs/PR_REVIEW_STANDARD.md). Do not
 assume its required checks, branch rules, merge method or publication controls
 match this repository's settings.
 
