@@ -11,9 +11,15 @@ CUBRID Lab repositories:
 
 It does not cover the `cubrid` fork or private repositories.
 
-Each participating repository links to this page from its own `AGENTS.md`
-and `CONTRIBUTING.md`. The standard adds review steps; it does not replace
-anything stricter in a repository's own rules. Branch protection, required
+This page is not inherited automatically. Each participating repository adopts
+the standard in its own `AGENTS.md` and `CONTRIBUTING.md`, with a short
+summary of the rules and a link to this page for the details.
+
+The standard adds review steps. A repository rule that asks for more still
+applies; where a repository rule asks for less, this standard applies. For
+example, an exception that lets a PR merge without a submitted human approval
+still needs the independent review in section 3, which an agent can provide.
+Branch protection, required
 checks, required reviewer counts, release gates and the
 [PR review outcomes](../AGENTS.md#pr-review-outcomes-common-decision-rules)
 (`APPROVE`, `REQUEST_CHANGES`, `COMMENT`) stay as each repository defines them.
@@ -21,7 +27,8 @@ checks, required reviewer counts, release gates and the
 ## 1. Check automated review results (every PR)
 
 Before merging, look at what each automated reviewer reported on the
-**final head commit**. This includes CodeRabbit, Greptile and CodeQL, and any
+**final head commit**. This includes CodeRabbit, Greptile, CodeQL where it is
+enabled, and any
 other code-scanning or review bot the repository runs.
 
 - **Read the result, not only the status.** A green `CodeRabbit` status does
@@ -38,12 +45,15 @@ other code-scanning or review bot the repository runs.
 ## 2. Reply to every review comment, including late ones
 
 Reply to every review comment before merging: inline comments, review
-summaries that raise findings, and comments from bots and from people. Each
-reply states one of the following:
+summaries that raise findings, and comments from bots and from people. A reply
+to a finding states one of the following:
 
 - **Fixed:** name the commit that fixes it.
 - **Declined:** explain why the change is not needed or is wrong.
 - **Deferred:** link the follow-up issue.
+
+A comment that asks a question or makes a note without requesting a change
+gets an answer.
 
 Resolve the thread after replying when you have permission to do so.
 
@@ -89,8 +99,8 @@ does not claim approval.
 
 - [ ] Automated review results on the final head were read; skipped, failed or
       stale reviews are noted.
-- [ ] Every review comment, including late ones, has a reply (fixed, declined
-      or deferred).
+- [ ] Every review comment, including late ones, has a reply: fixed, declined
+      or deferred for a finding, or an answer to a question.
 - [ ] New code-scanning alerts are fixed or dismissed with a reason.
 - [ ] For library code, public API, CI/publish workflows or release notes: an
       independent review of the final head is recorded on the PR.
@@ -99,10 +109,14 @@ does not claim approval.
 
 ## Review bot configuration
 
-CodeRabbit and Greptile are installed for the organization and run with their
-default settings. Both review new pull requests automatically, and this
-standard is applied by the people and agents who review PRs, not by bot
-settings. No repository needs a `.coderabbit.yaml` or Greptile configuration
-file to follow it. A repository-level configuration file can override
-organization-level settings for that repository, so add one only for a real
-repository-specific need, through a reviewed PR.
+CodeRabbit and Greptile are installed for the organization and review pull
+requests automatically. CodeRabbit skips draft PRs by default, so check that
+a review exists once a draft is marked ready. This standard is applied by the
+people and agents who review PRs, not by bot settings, and no repository needs
+a configuration file to follow it.
+
+A repository `.coderabbit.yaml` replaces CodeRabbit's organization-level
+configuration for that repository unless it sets `inheritance: true`, and a
+repository `greptile.json` or `.greptile/` folder overrides the Greptile
+dashboard defaults. Add one only for a real repository-specific need, through
+a reviewed PR.

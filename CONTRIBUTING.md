@@ -186,7 +186,8 @@ No contributor is required to install or obtain a review from a particular AI to
 
 For CI changes in this repository, verify its own required status checks and safe behavior. CI changes in another repository must be assessed against that repository's actual workflows, supported tests and permissions.
 
-Each repository defines its own review criteria and test commands. Do not
+Each repository defines its own review criteria and test commands, in addition
+to the organization [PR review standard](docs/PR_REVIEW_STANDARD.md). Do not
 assume its required checks, branch rules, merge method or publication controls
 match this repository's settings.
 
