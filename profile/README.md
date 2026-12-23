@@ -19,6 +19,12 @@
 
 </div>
 
+## Start here
+
+- [Run your first CUBRID query from Python](https://github.com/cubrid-lab/pycubrid/blob/main/docs/quickstart.md) — Connect with `pycubrid` and run `SELECT 1 + 1`.
+- [Connect SQLAlchemy to CUBRID](https://github.com/cubrid-lab/sqlalchemy-cubrid/blob/main/docs/QUICKSTART.md) — Run a query and save your first row with `sqlalchemy-cubrid`.
+- [Try a read-only CUBRID query over MCP](https://github.com/cubrid-lab/cubrid-mcp-server/blob/main/docs/quickstart.md) — Connect an MCP client and query a sample table with a read-only account.
+
 ---
 
 > **Independence notice**  
