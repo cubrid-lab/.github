@@ -9,7 +9,7 @@ CUBRID Lab repositories:
 `cubrid-rs`, `drizzle-cubrid`, `gorm-cubrid`, `pycubrid`, `sea-orm-cubrid`,
 `showcase` and `sqlalchemy-cubrid`.
 
-It does not cover the `cubrid` fork or private repositories.
+The review requirements in sections 1–4 do not cover the `cubrid` fork or private repositories unless locally adopted. The [branch-coordination rule](#branch-targeting-and-dependent-pull-requests) below applies to all CUBRID Lab repositories, including those otherwise excluded from the review standard.
 
 This page is not inherited automatically. Each participating repository adopts
 the standard in its own `AGENTS.md` and `CONTRIBUTING.md`, with a short
@@ -23,6 +23,70 @@ Branch protection, required
 checks, required reviewer counts, release gates and the
 [PR review outcomes](../AGENTS.md#pr-review-outcomes-common-decision-rules)
 (`APPROVE`, `REQUEST_CHANGES`, `COMMENT`) stay as each repository defines them.
+
+## Branch targeting and dependent pull requests
+
+Maintainer decision (2026-12-31): this branch-coordination rule applies to
+every CUBRID Lab repository, including the engine fork and infrastructure
+repositories, without extending the other review sections to repositories
+that have not adopted them. Local upstream, release, security and CI rules
+stay in force.
+
+- Before starting work, read the repository's actual default branch and
+  current instructions; check linked issues, assignments and open PRs for
+  overlap. Start a focused change from the latest intended integration branch.
+- Ready-for-review PRs target the actual default branch (for example, `main`
+  or the engine fork's `develop`), not another unmerged feature branch.
+  A maintainer-approved release, backport or other integration branch is a
+  legitimate exception: explain the target and verify that applicable CI and
+  reviews run for it. Never change the branch merely to bypass a review.
+- If a change depends on an unmerged PR, keep local work or mark the dependent
+  PR as draft and explicitly name the prerequisite. Do not request final
+  review, merge or treat its checks as final until the prerequisite is merged.
+  Rebuild or rebase onto the updated integration branch (after a squash merge,
+  check the actual diff rather than merely changing the base). Retain only
+  the intended change, review the new head and rerun applicable checks.
+- Split independently testable work and coordinate overlapping changes before
+  implementation. Do not overwrite an external contributor's branch or close
+  legitimate parallel work as a duplicate without a verified maintainer
+  disposition. Do not duplicate already merged work.
+- Before requesting review and again before merge, verify the actual base, head,
+  intended changed files, dependency disposition, final-head CI and automated
+  review result. A skipped, stale or rate-limited review is not evidence of
+  review. Request a fresh review when appropriate and record any remaining
+  limitation under the existing review and merge policy. No new required
+  check, bot setting, or exception to existing protections is introduced.
+
+### Checking the actual target
+
+Use the repository's **current** default branch. In the GitHub UI, compare
+the base selector with the repository default and inspect **Files changed**.
+With GitHub CLI and jq, run the following in Bash after setting `repo` to
+`OWNER/REPOSITORY` and `number` to the PR number. This read-only check returns
+nonzero for a draft, a different base or missing data. A different target
+needs a maintainer to confirm the exception and its applicable checks.
+
+```bash
+set -euo pipefail
+: "${repo:?set repo}" "${number:?set number}"
+default=$(gh repo view "$repo" --json defaultBranchRef --jq '.defaultBranchRef.name')
+gh pr view "$number" --repo "$repo" --json baseRefName,headRefOid,isDraft |
+  jq -e --arg target "$default" '
+    . as $pr | {baseRefName, headRefOid, isDraft, expected: $target},
+    (($target != "" and $target != "null") and
+     ($pr.baseRefName == $target) and ($pr.isDraft == false) and
+     ($pr.headRefOid | type == "string" and length > 0))'
+```
+
+Repeat after a base change or new commit. Check the named prerequisite,
+diff, CI and reviews against the displayed head separately. A matching
+target alone cannot detect unrelated commits after a squash merge.
+
+## PR writing quality
+
+Keep the branch-coordination rule and the practical writing instructions in each participating repository's own `AGENTS.md` and `CONTRIBUTING.md`; a link alone is not sufficient because these files are not inherited. Keep the existing local title syntax, test and release policy. The central fallback PR template and any local template should prompt authors to explain the concrete before/after behavior, motivation, scope/non-goals, linked issue and dependencies, observed tests and limitations, and material agent involvement. Include only relevant sections; do not invent results, repeat boilerplate, or suggest that review and CI have occurred when they have not. Use closing keywords only for satisfied acceptance criteria. This is guidance, not a new mandatory CI gate.
+
+Transfer these lessons from Python development to other languages without copying Python-specific commands, compatibility promises, CI matrices or release schedules. Verify the problem premise and strongest existing alternative before implementing feature proposals; stop if the premise is disproved. Keep stable API/dependency/support decisions separate from technical CI checks and record explicit local product decisions for maintainer-directed work; external human-led proposals remain welcome. Prefer minimal reproduction and permanent regression coverage, truthful environment-specific evidence, local acceptance, and time-bounded temporary tooling. Avoid new recurring CI jobs for one-off work. When this common rule changes, update the repository-local copies through reviewed PRs and track any exceptions explicitly; merging only the central file is not propagation.
 
 ## 1. Check automated review results (every PR)
 
