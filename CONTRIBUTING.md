@@ -145,9 +145,10 @@ Resolves issue where NULL values in conflict resolution caused type errors.
 File issues in the repository that owns the change, not in a central development
 tracker. New reports start as `status: needs triage`: maintainers confirm the
 problem, duplicates, issue type, scope and relative priority against the local
-open backlog. The exact labels are `priority: critical/high/medium/low` and
-`size: XS/S/M/L/XL` and `difficulty: beginner/intermediate/advanced`;
-only after checking the saved labels and review outcome
+open backlog. Use `priority: critical/high/medium/low`, `size: XS/S/M/L/XL`,
+and `difficulty: beginner/intermediate/advanced` when the evidence supports a
+specific difficulty; otherwise leave difficulty unset and record uncertainty.
+Only after checking the saved labels and review outcome
 may they remove the triage status. Issue priority is not PR approval or job
 readiness.
 
@@ -246,8 +247,9 @@ implementation, review and completion are **different decisions**:
 
 1. **Intake / triage:** A newly filed issue starts with `status: needs triage`.
    Check evidence or reproduction, duplicate open/closed issues and overlapping
-   PRs, repository scope, type, priority, size, difficulty, dependencies, and verifiable
-   acceptance criteria. A maintainer removes the intake label only after
+   PRs, repository scope, type, priority, size, difficulty (when evidence supports
+   it), dependencies, and verifiable acceptance criteria. A maintainer removes the
+   intake label only after
    confirming the saved GitHub metadata. Do not infer priority, size, difficulty,
    or triage completion automatically from the title or an AI suggestion.
 2. **Ready:** Triage completion alone does not authorize development. Record
