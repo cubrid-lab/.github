@@ -31,6 +31,10 @@ core:
   - {name: "size: M", color: fef2c0, description: Medium change}
   - {name: "size: L", color: f9d0c4, description: Large change}
   - {name: "size: XL", color: e99695, description: Very large change; consider splitting}
+  # difficulty — independent of estimated change size and priority
+  - {name: "difficulty: beginner", color: "0e8a16", description: Basic repository skills; clear steps without specialist knowledge}
+  - {name: "difficulty: intermediate", color: "1d76db", description: Requires project-specific implementation and focused validation}
+  - {name: "difficulty: advanced", color: "5319e7", description: "Requires specialist protocol, concurrency, data integrity or architecture knowledge"}
   # status
   - {name: "status: needs triage", color: fef2c0, description: Not yet looked at by a maintainer}
   - {name: "status: needs info", color: d876e3, description: Waiting on the reporter's reply}

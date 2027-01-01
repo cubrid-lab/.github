@@ -22,7 +22,31 @@ import yaml
 ORGSPEC = Path(__file__).resolve().parents[1] / ".github" / "labels.yml"
 # Issue-enabled repositories only; cubrid-lab/cubrid currently has Issues disabled.
 # Each repository owns its work; this list synchronizes label names/colors only.
-REPOS = [".github","brand","cubrid-benchmark","cubrid-client","cubrid-cookbook-python","cubrid-go","cubrid-kubernetes-operator","cubrid-lab.github.io","cubrid-mcp-server","cubrid-rs","drizzle-cubrid","gorm-cubrid","pycubrid","showcase","sqlalchemy-cubrid","terraform-zadara-k8s"]
+REPOS = [
+    ".github",
+    "brand",
+    "cubrid-benchmark",
+    "cubrid-client",
+    "cubrid-cookbook-python",
+    "cubrid-cookbook-rust",
+    "cubrid-cookbook-typescript",
+    "cubrid-doctor",
+    "cubrid-go",
+    "cubrid-kubernetes-operator",
+    "cubrid-lab.github.io",
+    "cubrid-mcp-server",
+    "cubrid-rs",
+    "cubrid-schema",
+    "cubrid-sql-lint",
+    "diesel-cubrid",
+    "django-cubrid",
+    "drizzle-cubrid",
+    "gorm-cubrid",
+    "pycubrid",
+    "showcase",
+    "sqlalchemy-cubrid",
+    "terraform-zadara-k8s",
+]
 
 
 def gh(*args: str) -> dict | list | None:
