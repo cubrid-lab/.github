@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "start_utc": "2026-09-01",
-  "through_utc": "2027-01-01T11:34:08Z",
+  "through_utc": "2027-01-01T12:06:35Z",
   "external_accounts": 148,
-  "merged_external_prs": 453
+  "merged_external_prs": 452
 }
