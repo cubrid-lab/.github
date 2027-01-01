@@ -1,0 +1,99 @@
+name: Community energy banner
+
+on:
+  schedule:
+    # 09:23 Korea time; collect the previous completed UTC day.
+    - cron: "23 0 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/community_energy.py"
+      - "scripts/test_community_energy.py"
+      - "assets/community-energy/**"
+      - ".github/workflows/community-energy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install image renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
+      - name: Offline tests and sample render
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_community_energy.py'
+          python3 scripts/community_energy.py --snapshot assets/community-energy/initial.json --output-dir "$RUNNER_TEMP/community-energy-preview"
+
+  publish:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.repository == 'cubrid-lab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: community-energy-publication
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install image renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick fonts-dejavu-core
+      - name: Test renderer
+        run: python3 -m unittest discover -s scripts -p 'test_community_energy.py'
+      - name: Collect public aggregate and render image
+        shell: bash
+        run: |
+          args=(--output-dir "$RUNNER_TEMP/community-energy")
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            args+=(--include-current-day)
+          fi
+          python3 scripts/community_energy.py "${args[@]}"
+      - name: Publish only the image and aggregate to the asset branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin refs/heads/community-energy-assets:refs/remotes/origin/community-energy-assets
+          expected=$(printf '%s\n' '100644 blob banner.webp' '100644 blob latest.json')
+          actual=$(git ls-tree --format='%(objectmode) %(objecttype) %(path)' -r refs/remotes/origin/community-energy-assets)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Unexpected files on publication branch; refusing to write." >&2
+            exit 1
+          fi
+          dir="$RUNNER_TEMP/community-energy-publication"
+          git worktree add --detach "$dir" refs/remotes/origin/community-energy-assets
+          # Reject stale snapshot dates before replacing the last successful output.
+          if python3 - "$dir/latest.json" "$RUNNER_TEMP/community-energy/latest.json" <<'PY'
+          from datetime import datetime
+          import json
+          import sys
+          old, new = [json.load(open(path, encoding="utf-8")) for path in sys.argv[1:]]
+          parse = lambda record: datetime.strptime(record["through_utc"], "%Y-%m-%dT%H:%M:%SZ")
+          if parse(new) < parse(old):
+              print("Retaining the newer successfully published aggregate")
+              raise SystemExit(3)
+          PY
+          then
+            :
+          else
+            status=$?
+            if [[ "$status" == 3 ]]; then exit 0; fi
+            exit "$status"
+          fi
+          cp "$RUNNER_TEMP/community-energy/banner.webp" "$dir/banner.webp"
+          cp "$RUNNER_TEMP/community-energy/latest.json" "$dir/latest.json"
+          git -C "$dir" add -- banner.webp latest.json
+          if git -C "$dir" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$dir" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: refresh community energy banner"
+          git -C "$dir" push origin HEAD:refs/heads/community-energy-assets
