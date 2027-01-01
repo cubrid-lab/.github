@@ -1,3 +1,0 @@
-# Python bytecode caches are generated locally and are not source files.
-__pycache__/
-*.pyc
