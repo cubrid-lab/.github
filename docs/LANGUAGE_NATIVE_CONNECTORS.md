@@ -45,7 +45,7 @@ These are illustrations, **not mandatory features** for any repository.
 
 An ORM integration or framework adapter also follows **its upstream framework's
 contract**; a Python dialect, TypeScript query builder, Go GORM adapter and
-Rust SeaORM proxy need not share internal structure or release versions.
+Rust Diesel backend need not share internal structure or release versions.
 
 ## Review a proposed connector feature
 

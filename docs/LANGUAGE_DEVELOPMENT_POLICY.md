@@ -49,7 +49,7 @@ or a site-specific runbook for detailed instructions.
 | [cubrid-go](https://github.com/cubrid-lab/cubrid-go) | Go `database/sql` driver | [Contribution guide](https://github.com/cubrid-lab/cubrid-go/blob/main/CONTRIBUTING.md), `go.mod` |
 | [gorm-cubrid](https://github.com/cubrid-lab/gorm-cubrid) | Go GORM adapter | [Contribution guide](https://github.com/cubrid-lab/gorm-cubrid/blob/main/CONTRIBUTING.md), `go.mod` |
 | [cubrid-rs](https://github.com/cubrid-lab/cubrid-rs) | Rust driver workspace | [Contribution guide](https://github.com/cubrid-lab/cubrid-rs/blob/main/CONTRIBUTING.md), `Cargo.toml` |
-| [sea-orm-cubrid](https://github.com/cubrid-lab/sea-orm-cubrid) | Rust SeaORM adapter | [Contribution guide](https://github.com/cubrid-lab/sea-orm-cubrid/blob/main/CONTRIBUTING.md), `Cargo.toml` |
+| [diesel-cubrid](https://github.com/cubrid-lab/diesel-cubrid) | Rust Diesel backend | [Contribution guide](https://github.com/cubrid-lab/diesel-cubrid/blob/main/CONTRIBUTING.md), `Cargo.toml` |
 | [cubrid-benchmark](https://github.com/cubrid-lab/cubrid-benchmark) | Python with optional TypeScript/Go/Rust experiments | [Contribution guide](https://github.com/cubrid-lab/cubrid-benchmark/blob/main/CONTRIBUTING.md), `REPRODUCIBILITY.md` |
 | [cubrid-kubernetes-operator](https://github.com/cubrid-lab/cubrid-kubernetes-operator) | Go/Kubernetes Operator | [Contribution guide](https://github.com/cubrid-lab/cubrid-kubernetes-operator/blob/main/CONTRIBUTING.md), `DESIGN.md`, `docs/compatibility.md` |
 | [terraform-zadara-k8s](https://github.com/cubrid-lab/terraform-zadara-k8s) | Terraform/Kubernetes lab | [Contribution guide](https://github.com/cubrid-lab/terraform-zadara-k8s/blob/main/CONTRIBUTING.md), `README.md`, `scripts/tfstate.sh` |

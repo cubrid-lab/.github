@@ -6,7 +6,7 @@ CUBRID Lab repositories:
 `.github`, `brand`, `cubrid-benchmark`, `cubrid-client`,
 `cubrid-cookbook-python`, `cubrid-cookbook-typescript`, `cubrid-go`,
 `cubrid-kubernetes-operator`, `cubrid-lab.github.io`, `cubrid-mcp-server`,
-`cubrid-rs`, `drizzle-cubrid`, `gorm-cubrid`, `pycubrid`, `sea-orm-cubrid`,
+`cubrid-rs`, `drizzle-cubrid`, `gorm-cubrid`, `pycubrid`,
 `showcase` and `sqlalchemy-cubrid`.
 
 The review requirements in sections 1–4 do not cover the `cubrid` fork or private repositories unless locally adopted. The [branch-coordination rule](#branch-targeting-and-dependent-pull-requests) below applies to all CUBRID Lab repositories, including those otherwise excluded from the review standard.
