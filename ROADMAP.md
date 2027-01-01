@@ -49,6 +49,7 @@ graph TD
     pycubrid --> mcp
     drizzle -.-> cookbook_ts["cubrid-cookbook-typescript\n(planned)"]
     gorm -.-> cookbook_go["cubrid-cookbook-go\n(planned)"]
+    cubrid_rs -.-> cookbook_rs
 
     pycubrid --> benchmark
     cubrid_client --> benchmark
@@ -115,6 +116,7 @@ graph LR
     E --> I
     F --> I
     G --> I
+    C --> I
     A --> J
     B --> J
     C --> J
