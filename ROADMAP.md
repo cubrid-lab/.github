@@ -29,12 +29,12 @@ graph TD
         sqlalchemy["sqlalchemy-cubrid"]
         drizzle["drizzle-cubrid"]
         gorm["gorm-cubrid"]
-        sea_orm["sea-orm-cubrid\n(paused)"]
     end
 
     subgraph Meta["📚 Meta"]
         cookbook_py["cubrid-cookbook-python ✅"]
         benchmark["cubrid-benchmark"]
+        cookbook_rs["cubrid-cookbook-rust\n(planned)"]
     end
 
     subgraph Infra["☸️ Infrastructure"]
@@ -44,13 +44,12 @@ graph TD
     pycubrid --> sqlalchemy
     cubrid_client --> drizzle
     cubrid_go --> gorm
-    cubrid_rs --> sea_orm
 
     sqlalchemy --> cookbook_py
     pycubrid --> mcp
     drizzle -.-> cookbook_ts["cubrid-cookbook-typescript\n(planned)"]
     gorm -.-> cookbook_go["cubrid-cookbook-go\n(planned)"]
-    sea_orm -.-> cookbook_rs["cubrid-cookbook-rust\n(planned)"]
+    cubrid_rs -.-> cookbook_rs
 
     pycubrid --> benchmark
     cubrid_client --> benchmark
@@ -87,7 +86,6 @@ Current release versions are shown as live badges in the [organization profile](
 
 - **Hosted MCP (Streamable HTTP)** — Docker image for team/remote deployment scenarios; fastmcp supports `transport="http"`.
 - **Connection pool crates** — cubrid-pool for Rust (cubrid-rs v0.6.0).
-- **Full SeaORM feature parity (paused)** — Entity generation, migrations, crates.io availability. No new features or release of sea-orm-cubrid are planned until the upstream SQL and transaction blockers are resolved ([sea-orm-cubrid#28](https://github.com/cubrid-lab/sea-orm-cubrid/issues/28), [#32](https://github.com/cubrid-lab/sea-orm-cubrid/issues/32)).
 - **Ecosystem documentation portal** — Unified docs site (GitHub Pages).
 
 ## Dependency Graph
@@ -105,7 +103,6 @@ graph LR
         E[sqlalchemy-cubrid 1.x ✅]
         F[gorm-cubrid v1.0.0]
         G[drizzle-cubrid v1.0.0]
-        H["sea-orm-cubrid v1.0.0 (paused)"]
     end
 
     subgraph "Depends on all above"
@@ -115,12 +112,11 @@ graph LR
 
     A --> E
     B --> F
-    C --> H
     D --> G
     E --> I
     F --> I
     G --> I
-    H --> I
+    C --> I
     A --> J
     B --> J
     C --> J
@@ -143,7 +139,6 @@ graph LR
 | **gorm-cubrid** | [v1.0.0](https://github.com/cubrid-lab/gorm-cubrid/milestone/1) | Stable release | [Milestones](https://github.com/cubrid-lab/gorm-cubrid/milestones) |
 | **cubrid-rs** | [v0.2.0](https://github.com/cubrid-lab/cubrid-rs/milestone/1) | Protocol completeness | [Milestones](https://github.com/cubrid-lab/cubrid-rs/milestones) |
 | **cubrid-rs** | [v1.0.0](https://github.com/cubrid-lab/cubrid-rs/milestone/2) | Stable release | [Milestones](https://github.com/cubrid-lab/cubrid-rs/milestones) |
-| **sea-orm-cubrid** | [v1.0.0](https://github.com/cubrid-lab/sea-orm-cubrid/milestone/1) | Paused; no release planned | [Milestones](https://github.com/cubrid-lab/sea-orm-cubrid/milestones) |
 | **cubrid-cookbook-python** | ✅ Complete | 75 examples (7 templates incl. AI agent), 45 CI golden-verified 11.2+11.4, one-command dashboard, demo GIFs | [Repo](https://github.com/cubrid-lab/cubrid-cookbook-python) |
 | **cubrid-mcp-server** | [![PyPI](https://img.shields.io/pypi/v/cubrid-mcp-server)](https://pypi.org/project/cubrid-mcp-server) ✅ | 11 read-only tools + opt-in `execute_write`, 5 skill resources + schema resources, 9 prompts, read-only whitelist, multi-connection, SBOM; fastmcp `<5`; on PyPI | [Releases](https://github.com/cubrid-lab/cubrid-mcp-server/releases) |
 | **cubrid-benchmark** | [v1.0](https://github.com/cubrid-lab/cubrid-benchmark/milestone/1) | Comprehensive benchmarks | [Milestones](https://github.com/cubrid-lab/cubrid-benchmark/milestones) |
