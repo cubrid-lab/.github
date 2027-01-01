@@ -80,6 +80,10 @@ class PypiTests(unittest.TestCase):
     def test_array_literal_escapes_quotes(self) -> None:
         self.assertEqual(ma._ch_array(["a'b"]), "['a\\'b']")
 
+    def test_release_count_timeout_returns_none(self) -> None:
+        with mock.patch.object(ma.urllib.request, "urlopen", side_effect=TimeoutError("timed out")):
+            self.assertIsNone(ma.pypi_release_count("pycubrid"))
+
 
 class GitHubTests(unittest.TestCase):
     def fake_get(self, path: str):
@@ -142,6 +146,46 @@ class GitHubTests(unittest.TestCase):
         with mock.patch.object(ma.urllib.request, "urlopen", side_effect=err):
             self.assertEqual(ma.GitHub("t").get("/x"), (403, None))
 
+    def test_url_and_timeout_errors_return_zero_and_report_continues(self) -> None:
+        for exc in (urllib.error.URLError("down"), TimeoutError("timed out")):
+            with self.subTest(exc=type(exc).__name__):
+                with mock.patch.object(ma.urllib.request, "urlopen", side_effect=exc):
+                    self.assertEqual(ma.GitHub("t").get("/x"), (0, None))
+                sample = {
+                    "pycubrid": {
+                        "total": 10,
+                        "ci_true": 2,
+                        "ci_false": 8,
+                        "ci_unknown": 0,
+                        "ci_false_installer": 5,
+                    }
+                }
+                with (
+                    mock.patch.object(ma, "pypi_downloads", return_value=sample),
+                    mock.patch.object(ma, "latest_pypi_date", return_value="2026-09-30"),
+                    mock.patch.object(ma, "pypi_release_count", return_value=1),
+                    mock.patch.object(ma, "github_token", return_value=None),
+                    mock.patch.object(ma.urllib.request, "urlopen", side_effect=exc),
+                    mock.patch("sys.stdout", new_callable=io.StringIO) as out,
+                ):
+                    rc = ma.main(
+                        [
+                            "--window-days",
+                            "7",
+                            "--end-date",
+                            "2026-09-30",
+                            "--packages",
+                            "pycubrid",
+                            "--repos",
+                            "pycubrid",
+                        ]
+                    )
+                self.assertEqual(rc, 0)
+                text = out.getvalue()
+                self.assertIn("External downloads 8 (CI excluded)", text)
+                self.assertIn("unavailable (no response)", text)
+                self.assertNotIn("HTTP 0", text)
+
 
 class MainTests(unittest.TestCase):
     def test_pypi_failure_exits_nonzero(self) -> None:
@@ -156,6 +200,18 @@ class MainTests(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertIn("PyPI query failed", out.getvalue())
         self.assertIn("2026-09-24 to 2026-09-30", out.getvalue())
+
+    def test_pypi_timeout_exits_nonzero(self) -> None:
+        with (
+            mock.patch.object(ma, "pypi_downloads", side_effect=TimeoutError("timed out")),
+            mock.patch.object(ma, "pypi_release_count", return_value=None),
+            mock.patch.object(ma, "github_token", return_value=None),
+            mock.patch.object(ma.GitHub, "repo_stats", return_value={}),
+            mock.patch("sys.stdout", new_callable=io.StringIO) as out,
+        ):
+            rc = ma.main(["--window-days", "7", "--end-date", "2026-09-30", "--repos", "pycubrid"])
+        self.assertEqual(rc, 1)
+        self.assertIn("PyPI query failed", out.getvalue())
 
 
 if __name__ == "__main__":
