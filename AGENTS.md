@@ -159,8 +159,9 @@ explicitly set it on creation because those events may not retrigger Actions.
 3. Assign one `priority: critical/high/medium/low`, one existing
    `size: XS/S/M/L/XL`, and one `difficulty: beginner/intermediate/advanced`
    after inspecting evidence and the affected code. Preserve unrelated labels
-   and assignees; do not relabel existing newcomer-reserved issues. Split
-   overlarge implementation tasks when independently verifiable.
+   and assignees. Autonomous agents must not relabel existing newcomer-reserved
+   issues; human maintainers may classify them without changing the reservation.
+   Split overlarge implementation tasks when independently verifiable.
 4. Re-fetch actual issue labels, confirm validity, type, priority, size and difficulty,
    then remove `status: needs triage` manually. Never let a workflow choose
    priority, close duplicates or clear triage based only on label presence.
