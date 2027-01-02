@@ -218,3 +218,26 @@ documentation, presentations, and other maintainer-facing writing.
 The guidance above applies to explanatory writing in **this repository only**.
 The former [organization writing standard](docs/ISSUE_PR_COMMIT_STANDARD.md) is
 historical and does not govern other repositories or add CI/reviewer gates.
+
+## Report problems you find along the way
+
+When you find a problem outside your current task, do not fix it in the same pull request, and do not leave it only in the chat. File an issue in the repository whose files must change.
+
+1. **Ask once, before the first issue.** Ask the person you work with whether you may file the problems you find in this task as issues from their account. A yes covers the whole task. If they already asked you to file issues, do not ask again.
+2. **Check that it is real.** Open the file on current `main`. For a template or workflow, show a case where the result is wrong. A claim about how CUBRID behaves needs a real server: run it with `make try` and `make csql` in the repository that owns the behavior, for example the driver.
+3. **Search for duplicates.** Look at open and closed issues and pull requests, including merged ones. If it is already open, show the person that link instead. If a fixed problem is back, file a new issue that links the old one.
+4. **File it and show the link.** Say where the problem is, what you expected and what you saw. Say that an AI agent found it, and how you checked it.
+
+Show a draft instead of filing when the person has not said yes or when you could not check it. Mark what you did not check as "not verified". If nobody can answer, put the draft in your final report.
+
+- Worth an issue: a broken link, wrong guidance, or a workflow or template that does not do what its text says. Style preferences, guesses and general refactoring ideas are not.
+- File at most three issues per task, the ones that affect users most. List the others in your final report.
+- Never put a vulnerability in a public issue; follow [SECURITY.md](SECURITY.md).
+- Leave out passwords, connection details, and private data.
+
+## Verify before you claim
+
+- Say "checked", "fixed" or "works" only for what you ran or opened in the current task. Give the commit, the command and its output, or the page you looked at.
+- Before you describe another repository, for example its version, support or behavior, open that repository's current default branch. Do not rely on text that is already here.
+- For a change that people see, look at the rendered result, not only at the source.
+- For anything that you did not check, write "not verified" and why.
