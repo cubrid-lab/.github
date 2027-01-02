@@ -104,7 +104,9 @@ rules, using their own `AGENTS.md`, `CONTRIBUTING.md` and GitHub settings.
 - **Triage:** newly filed issues enter `status: needs triage`. Review validity,
   duplicates, type, scope, readiness and all open issues **in that repository**.
   Confirm one `priority: critical/high/medium/low` and one existing
-  `size: XS/S/M/L/XL`; priority measures urgency, size estimates effort.
+  `size: XS/S/M/L/XL`, and one `difficulty: beginner/intermediate/advanced`
+  when evidence supports the classification. Priority measures urgency, size
+  estimates effort, difficulty describes required expertise and correctness risk.
   Read back saved GitHub labels before clearing the triage status. Do not
   automate severity guesses or clear triage based on labels alone.
 - **Ownership:** outside human contributors can report or improve unclaimed
@@ -154,11 +156,18 @@ explicitly set it on creation because those events may not retrigger Actions.
 2. Compare **all open issues in this repository** before assigning relative
    urgency, taking account of current priorities, security, blocked work and
    impact. Explain when another priority must change.
-3. Assign one `priority: critical/high/medium/low` and one existing
-   `size: XS/S/M/L/XL`, preserving unrelated labels and assignees. Split
-   overlarge implementation tasks when independently verifiable.
-4. Re-fetch actual issue labels, confirm validity, type, priority and size,
-   then remove `status: needs triage` manually. Never let a workflow choose
+3. Assign one `priority: critical/high/medium/low`, one existing
+   `size: XS/S/M/L/XL`, and one `difficulty: beginner/intermediate/advanced`
+   only when evidence from the affected code supports the difficulty. Leave
+   difficulty unset and record the uncertainty if evidence is insufficient.
+   Preserve unrelated labels
+   and assignees. Autonomous agents must not relabel existing newcomer-reserved
+   issues; human maintainers may classify them without changing the reservation.
+   Split overlarge implementation tasks when independently verifiable.
+4. Re-fetch actual issue labels and confirm validity, type, priority and size.
+   Verify the difficulty if assigned, or the recorded reason it remains unset.
+   Remove `status: needs triage` manually only when the overall triage is complete.
+   Never let a workflow choose
    priority, close duplicates or clear triage based only on label presence.
 
 These issue-management rules do not change the organization label catalog
@@ -170,7 +179,8 @@ its issue decisions and can adopt the same workflow independently.
 Source of truth: [`.github/labels.yml`](.github/labels.yml) — sync with
 `python scripts/sync_labels.py`, drift reported weekly by `label-audit`.
 Naming: lowercase, spaced-colon prefixes (`priority: high`, `size: S`,
-`area: packaging`). Escape-hatch labels (`docs-not-needed`,
+`difficulty: advanced`, `area: packaging`). See [issue difficulty](docs/ISSUE_DIFFICULTY.md)
+for the independent classification rubric. Escape-hatch labels (`docs-not-needed`,
 `translations-deferred`) share one color. `good first issue` and
 `help wanted` are maintainer promises (scoping + mentoring), never
 auto-applied. Domain labels are repo-optional `area: ...` only.

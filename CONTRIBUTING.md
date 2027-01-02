@@ -145,8 +145,10 @@ Resolves issue where NULL values in conflict resolution caused type errors.
 File issues in the repository that owns the change, not in a central development
 tracker. New reports start as `status: needs triage`: maintainers confirm the
 problem, duplicates, issue type, scope and relative priority against the local
-open backlog. The exact labels are `priority: critical/high/medium/low` and
-`size: XS/S/M/L/XL`; only after checking the saved labels and review outcome
+open backlog. Use `priority: critical/high/medium/low`, `size: XS/S/M/L/XL`,
+and `difficulty: beginner/intermediate/advanced` when the evidence supports a
+specific difficulty; otherwise leave difficulty unset and record uncertainty.
+Only after checking the saved labels and review outcome
 may they remove the triage status. Issue priority is not PR approval or job
 readiness.
 
@@ -229,11 +231,13 @@ Thank you for contributing to CUBRID Lab!
 |---|---|
 | `good first issue` | Small, scoped, acceptance criteria written — maintainers will mentor |
 | `help wanted` | Maintainers welcome an external PR and will answer questions |
-| `size: XS`–`XL` | Expected change size |
+| `size: XS`–`XL` | Expected change size / effort |
+| `difficulty: beginner` / `intermediate` / `advanced` | Required expertise and correctness risk, independent of size |
 | `area: ...` | Repo-specific domain (e.g. `area: async`) |
 | `bug` / `enhancement` / `documentation` | Work type (auto-applied by issue templates) |
 
 The full org label scheme lives in [`.github/labels.yml`](.github/labels.yml).
+See the [difficulty rubric](docs/ISSUE_DIFFICULTY.md) for examples and evidence requirements.
 
 
 ## Issue handoff and development progress
@@ -243,10 +247,11 @@ implementation, review and completion are **different decisions**:
 
 1. **Intake / triage:** A newly filed issue starts with `status: needs triage`.
    Check evidence or reproduction, duplicate open/closed issues and overlapping
-   PRs, repository scope, type, priority, size, dependencies, and verifiable
-   acceptance criteria. A maintainer removes the intake label only after
-   confirming the saved GitHub metadata. Do not infer priority, size, or triage
-   completion automatically from the title or an AI suggestion.
+   PRs, repository scope, type, priority, size, difficulty (when evidence supports
+   it), dependencies, and verifiable acceptance criteria. A maintainer removes the
+   intake label only after
+   confirming the saved GitHub metadata. Do not infer priority, size, difficulty,
+   or triage completion automatically from the title or an AI suggestion.
 2. **Ready:** Triage completion alone does not authorize development. Record
    the Ready decision in the issue only when the intended outcome and non-goals are bounded, blockers
    have been resolved, and any repository-specific product, architecture,
@@ -282,6 +287,7 @@ issue records the blocker, responsible party, and unblock condition in a
 comment. **Done** is the issue's Closed state with the recorded validated
 outcome or explained disposition, not merely the existence of a merged PR.
 Do not configure or depend on GitHub Projects/boards. Priority measures impact,
-and size estimates effort; neither represents work-in-progress.
+size estimates effort, and difficulty describes required expertise and
+correctness risk; none represents work-in-progress.
 This guidance introduces no new automated merge gate and does not supersede
 this repository's design, testing, security, or release requirements.
